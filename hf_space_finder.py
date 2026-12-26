@@ -1,21 +1,23 @@
 """
-HF Free ZeroGPU Space Finder & Local JSON API (Zero AI)
--------------------------------------------------------
+HF Free ZeroGPU Space Finder & Auto-Switching Local API (Zero AI)
+------------------------------------------------------------------
 Pure-Python scanner (uses no AI) that scans Hugging Face's public
 /api/spaces endpoint across trending, most-liked, and category feeds
 to find currently RUNNING public ZeroGPU Gradio Spaces for Image,
 Video, Audio, and Text generation, ranks the best models at the top,
-saves discovered_spaces.json, and can serve them as a local REST API.
+and provides automatic model/Space switching with cooldowns when
+rapid requests hit rate limits or ZeroGPU queue errors.
 
 Usage:
     python hf_space_finder.py             # Scan & save discovered_spaces.json
-    python hf_space_finder.py --serve     # Scan & start local API on :8080
+    python hf_space_finder.py --serve     # Scan & start local REST API on :8080
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import time
 import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
@@ -177,38 +179,87 @@ def build_daily_catalog(
     return catalog
 
 
+class AutoSwitchRunner:
+    """Calls top-ranked Spaces and switches automatically on rate-limit/errors."""
+
+    def __init__(self, catalog: dict[str, Any], cooldown_seconds: int = 90) -> None:
+        self.catalog = catalog
+        self.cooldown_seconds = cooldown_seconds
+        self._cooldown_until: dict[str, float] = {}
+
+    def _ordered_candidates(self, category: str) -> list[dict[str, Any]]:
+        now = time.time()
+        all_items = self.catalog.get("categories", {}).get(category, [])
+        ready = [s for s in all_items if self._cooldown_until.get(s["id"], 0.0) <= now]
+        cooling = [s for s in all_items if self._cooldown_until.get(s["id"], 0.0) > now]
+        return ready + cooling
+
+    @staticmethod
+    def _smart_predict(client: Any, prompt: str) -> Any:
+        api_info = client.view_api(return_format="dict")
+        named = api_info.get("named_endpoints") or {}
+        for endpoint in ("/infer", "/generate", "/predict", "/run", *named.keys()):
+            if endpoint not in named:
+                continue
+            params = named[endpoint].get("parameters") or []
+            kwargs: dict[str, Any] = {}
+            for p in params:
+                pname = str(p.get("parameter_name") or "").lower()
+                if "prompt" in pname or "text" in pname or "message" in pname:
+                    kwargs[p["parameter_name"]] = prompt
+                    break
+            if kwargs:
+                return client.predict(api_name=endpoint, **kwargs)
+            if params:
+                return client.predict(prompt, api_name=endpoint)
+        return client.predict(prompt)
+
+    def generate(
+        self,
+        category: str,
+        prompt: str,
+        hf_token: str | None = None,
+    ) -> dict[str, Any]:
+        from gradio_client import Client
+
+        candidates = self._ordered_candidates(category)
+        if not candidates:
+            raise RuntimeError(f"No running ZeroGPU Spaces found for '{category}'")
+
+        last_err: Exception | None = None
+        for entry in candidates:
+            space_id = entry["id"]
+            try:
+                print(f"[try] {space_id} (likes={entry['likes']}, hw={entry['hardware']})")
+                client = Client(space_id, hf_token=hf_token)
+                output = self._smart_predict(client, prompt)
+                return {"space_id": space_id, "category": category, "output": output}
+            except Exception as exc:
+                print(f"[switch] {space_id} failed ({exc}); cooling down {self.cooldown_seconds}s")
+                self._cooldown_until[space_id] = time.time() + self.cooldown_seconds
+                last_err = exc
+        raise RuntimeError(f"All Spaces failed for '{category}': {last_err}")
+
+
 def run_with_fallback(
     catalog: dict[str, Any],
     category: str,
     prompt: str,
     hf_token: str | None = None,
-) -> Any:
-    """Try top-ranked Spaces in order until one succeeds (public pool if hf_token is None)."""
-    from gradio_client import Client
-
-    candidates = catalog.get("categories", {}).get(category, [])
-    if not candidates:
-        raise RuntimeError(f"No running ZeroGPU Spaces found for category '{category}'")
-
-    last_err: Exception | None = None
-    for entry in candidates:
-        space_id = entry["id"]
-        try:
-            print(f"[try] {space_id} (likes={entry['likes']}, hw={entry['hardware']})")
-            client = Client(space_id, hf_token=hf_token)
-            return client.predict(prompt)
-        except Exception as exc:
-            print(f"[skip] {space_id} failed: {exc}")
-            last_err = exc
-    raise RuntimeError(f"All Spaces failed for '{category}': {last_err}")
+) -> dict[str, Any]:
+    return AutoSwitchRunner(catalog).generate(category, prompt, hf_token=hf_token)
 
 
 def serve_api(out_file: Path, host: str = "127.0.0.1", port: int = 8080) -> None:
-    state = {"catalog": build_daily_catalog(out_file)}
+    catalog = build_daily_catalog(out_file)
+    state: dict[str, Any] = {
+        "catalog": catalog,
+        "runner": AutoSwitchRunner(catalog),
+    }
 
     class Handler(BaseHTTPRequestHandler):
         def _send_json(self, code: int, payload: Any) -> None:
-            body = json.dumps(payload, indent=2).encode("utf-8")
+            body = json.dumps(payload, indent=2, default=str).encode("utf-8")
             self.send_response(code)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
@@ -219,8 +270,10 @@ def serve_api(out_file: Path, host: str = "127.0.0.1", port: int = 8080) -> None
             parsed = urllib.parse.urlparse(self.path)
             qs = urllib.parse.parse_qs(parsed.query)
             if parsed.path == "/refresh":
-                state["catalog"] = build_daily_catalog(out_file)
-                self._send_json(200, state["catalog"])
+                new_catalog = build_daily_catalog(out_file)
+                state["catalog"] = new_catalog
+                state["runner"] = AutoSwitchRunner(new_catalog)
+                self._send_json(200, new_catalog)
                 return
             if parsed.path == "/best":
                 cat = (qs.get("category") or [None])[0]
@@ -267,9 +320,26 @@ def serve_api(out_file: Path, host: str = "127.0.0.1", port: int = 8080) -> None
                         "GET /spaces",
                         "GET /spaces?category=image|video|audio|text",
                         "GET /refresh",
+                        "POST /generate  {category, prompt}",
                     ]
                 },
             )
+
+        def do_POST(self) -> None:
+            if urllib.parse.urlparse(self.path).path != "/generate":
+                self._send_json(404, {"error": "Not found"})
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8"))
+                category = body.get("category", "image")
+                prompt = body["prompt"]
+                hf_token = body.get("hf_token")
+                result = state["runner"].generate(category, prompt, hf_token=hf_token)
+                self._send_json(200, result)
+            except Exception as exc:
+                self._send_json(500, {"error": str(exc)})
 
     print(f"Serving HF Free Spaces API at http://{host}:{port}")
     ThreadingHTTPServer((host, port), Handler).serve_forever()
