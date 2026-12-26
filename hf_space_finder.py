@@ -67,14 +67,18 @@ def fetch_spaces(
     sort: str = "likes",
     limit: int = 50,
 ) -> list[dict[str, Any]]:
-    query_params: dict[str, Any] = {
-        "sort": sort,
-        "direction": "-1",
-        "limit": limit,
-        "full": "true",
-    }
+    query_params: list[tuple[str, Any]] = [
+        ("sort", sort),
+        ("direction", "-1"),
+        ("limit", limit),
+        ("expand[]", "runtime"),
+        ("expand[]", "sdk"),
+        ("expand[]", "likes"),
+        ("expand[]", "trendingScore"),
+        ("expand[]", "cardData"),
+    ]
     if query:
-        query_params["search"] = query
+        query_params.append(("search", query))
     params = urllib.parse.urlencode(query_params)
     req = urllib.request.Request(
         f"{HF_SPACES_API}?{params}",
