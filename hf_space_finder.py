@@ -46,9 +46,9 @@ CATEGORY_QUERIES: dict[str, list[str]] = {
 
 TOP_MODEL_KEYWORDS: dict[str, tuple[str, ...]] = {
     "image": ("flux.2", "flux.1-dev", "flux-dev", "sd3.5", "flux.1-schnell", "sdxl-lightning", "flux", "sdxl"),
-    "video": ("wan2.2-14b", "wan2.2", "wan2.1", "hunyuan", "ltx-video", "cogvideo", "video"),
+    "video": ("wan2.2-14b", "wan2.2", "wan2.1", "hunyuanvideo", "ltx-video", "cogvideo", "video"),
     "audio": ("stable-audio-open", "stable-audio", "musicgen-large", "musicgen", "kokoro", "audioldm", "audio"),
-    "text": ("deepseek-r1", "deepseek", "qwen2.5-72b", "qwen", "llama-3.3", "llama", "gemma", "mistral", "chat"),
+    "text": ("deepseek-r1", "deepseek", "qwen2.5-72b", "qwen3", "llama-3.3", "llama", "gemma", "mistral", "chat"),
 }
 
 GLOBAL_SORTS: tuple[str, ...] = ("trendingScore", "likes")
@@ -105,6 +105,8 @@ def infer_category(space_id: str, card_data: dict[str, Any] | None) -> str | Non
         text = f"{text} {title} {tags}"
 
     for cat in ("video", "audio", "image", "text"):
+        if cat == "text" and ("image" in text or "tts" in text or "3d" in text):
+            continue
         if any(kw in text for kw in TOP_MODEL_KEYWORDS[cat]):
             return cat
     return None
@@ -383,7 +385,8 @@ class AutoSwitchRunner:
                 space_id = entry["id"]
                 try:
                     print(f"[try] {space_id} (likes={entry['likes']}, hw={entry['hardware']})")
-                    client = Client(space_id, hf_token=hf_token)
+                    client_kwargs = {"token": hf_token} if hf_token else {}
+                    client = Client(space_id, **client_kwargs)
                     output = self._smart_predict(client, prompt)
                     return {
                         "provider": "huggingface",
@@ -545,17 +548,63 @@ def print_summary(catalog: dict[str, Any]) -> None:
             print(f"  {idx}. {s['id']} | likes={s['likes']} | hw={s['hardware']} | {s['url']}")
 
 
+def run_benchmark(
+    catalog: dict[str, Any],
+    categories: tuple[str, ...] = ("image", "audio", "video", "text"),
+    max_per_category: int = 2,
+    hf_token: str | None = None,
+) -> list[dict[str, Any]]:
+    """Run a clean live benchmark on top HF Spaces per category and print a summary table."""
+    from gradio_client import Client
+
+    sample_prompts = {
+        "image": "A modern minimalist desk lamp on a wooden table, studio lighting",
+        "audio": "calm acoustic guitar melody, 10 seconds",
+        "video": "waves gently crashing on a sandy beach at sunset",
+        "text": "Say hello in one short sentence.",
+    }
+    results: list[dict[str, Any]] = []
+    for cat in categories:
+        candidates = catalog.get("categories", {}).get(cat, [])[:max_per_category]
+        for entry in candidates:
+            space_id = entry["id"]
+            t0 = time.time()
+            try:
+                client_kwargs = {"token": hf_token} if hf_token else {}
+                client = Client(space_id, **client_kwargs)
+                output = AutoSwitchRunner._smart_predict(client, sample_prompts[cat])
+                elapsed = round(time.time() - t0, 2)
+                if isinstance(output, str) and Path(output).exists():
+                    Path(output).unlink(missing_ok=True)
+                results.append({"category": cat, "space_id": space_id, "status": "OK", "seconds": elapsed})
+            except Exception as exc:
+                elapsed = round(time.time() - t0, 2)
+                err_msg = str(exc).splitlines()[0][:80]
+                results.append({"category": cat, "space_id": space_id, "status": f"ERR: {err_msg}", "seconds": elapsed})
+
+    print("\n=== Hugging Face Benchmark Summary ===")
+    print(f"{'Category':<8} | {'Space':<42} | {'Time(s)':<7} | Status")
+    print("-" * 90)
+    for r in results:
+        print(f"{r['category']:<8} | {r['space_id']:<42} | {r['seconds']:<7} | {r['status']}")
+    return results
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="HF Free ZeroGPU Space Finder (No AI)")
     parser.add_argument("--serve", action="store_true", help="Start local REST API on port 8080")
     parser.add_argument("--port", type=int, default=8080, help="Port for --serve")
     parser.add_argument("--watch", type=int, default=0, help="Auto-refresh interval in seconds (with --serve)")
+    parser.add_argument("--benchmark", action="store_true", help="Run a live HF Spaces benchmark and print table")
     args = parser.parse_args()
 
     out_file = Path(__file__).with_name("discovered_spaces.json")
     text_file = Path(__file__).with_name("SPACES.txt")
     if args.serve:
         serve_api(out_file, text_file, port=args.port, watch_seconds=args.watch)
+    elif args.benchmark:
+        data = json.loads(out_file.read_text(encoding="utf-8")) if out_file.exists() else build_daily_catalog(out_file, text_file)
+        run_benchmark(data)
     else:
         data = build_daily_catalog(out_file, text_file)
         print_summary(data)
