@@ -22,6 +22,13 @@ python hf_space_finder.py --serve
 | `GET /spaces?category=image\|video\|audio\|text` | Full ranked list for a single category |
 | `GET /refresh` | Re-scan Hugging Face live and update `discovered_spaces.json` |
 
+## Daily Auto-Update (GitHub Actions)
+
+A GitHub Actions workflow (`.github/workflows/daily_scan.yml`) runs `hf_space_finder.py` automatically every day at `00:00 UTC` (and can also be triggered manually from the **Actions** tab) to keep `discovered_spaces.json` updated in this repository.
+
+Raw JSON URL:
+`https://raw.githubusercontent.com/harshmahilang7/hf-free-spaces-api/main/discovered_spaces.json`
+
 ## Optional: Direct Generation with Auto-Fallback
 
 ```bash
