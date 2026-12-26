@@ -1,22 +1,26 @@
 """
-HF Free ZeroGPU Space Finder & Auto-Switching Local API (Zero AI)
-------------------------------------------------------------------
+HF Free ZeroGPU Space Finder & Multi-Provider Auto-Switching API (Zero AI)
+--------------------------------------------------------------------------
 Pure-Python scanner (uses no AI) that scans Hugging Face's public
 /api/spaces endpoint across trending, most-liked, and category feeds
 to find currently RUNNING public ZeroGPU Gradio Spaces for Image,
 Video, Audio, and Text generation, ranks the best models at the top,
-and provides automatic model/Space switching with cooldowns when
-rapid requests hit rate limits or ZeroGPU queue errors.
+exports both discovered_spaces.json and SPACES.txt, supports continuous
+background scanning (--watch), and provides a local REST API with
+automatic fallback to AI Horde (for images) when ZeroGPU hits limits.
 
 Usage:
-    python hf_space_finder.py             # Scan & save discovered_spaces.json
-    python hf_space_finder.py --serve     # Scan & start local REST API on :8080
+    python hf_space_finder.py                  # Scan once & save JSON + SPACES.txt
+    python hf_space_finder.py --serve          # Scan & start local API on :8080
+    python hf_space_finder.py --serve --watch 60  # Re-scan every 60s in background
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import json
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -27,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 HF_SPACES_API = "https://huggingface.co/api/spaces"
+AI_HORDE_API = "https://aihorde.net/api/v2"
 
 CATEGORY_QUERIES: dict[str, list[str]] = {
     "image": ["flux", "sdxl", "image generation", "text-to-image", "diffusion"],
@@ -147,9 +152,25 @@ def _collect_running_zerogpu(
             )
 
 
+def write_text_catalog(catalog: dict[str, Any], text_path: Path) -> None:
+    lines = [
+        f"HF Free ZeroGPU Spaces Catalog (Updated: {catalog['updated_at_utc']})",
+        "=" * 72,
+    ]
+    for category, spaces in catalog["categories"].items():
+        lines.append(f"\n[{category.upper()}] ({len(spaces)} running)")
+        for idx, s in enumerate(spaces, start=1):
+            tag = " [DEFAULT #1]" if idx == 1 else ""
+            lines.append(
+                f"  {idx}. {s['url']} | id={s['id']} | likes={s['likes']} | hw={s['hardware']}{tag}"
+            )
+    text_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def build_daily_catalog(
     output_path: Path | None = None,
-    top_n: int = 15,
+    text_path: Path | None = None,
+    top_n: int = 25,
 ) -> dict[str, Any]:
     buckets: dict[str, dict[str, SpaceInfo]] = {cat: {} for cat in CATEGORY_QUERIES}
 
@@ -176,7 +197,51 @@ def build_daily_catalog(
 
     if output_path is not None:
         output_path.write_text(json.dumps(catalog, indent=2), encoding="utf-8")
+    if text_path is not None:
+        write_text_catalog(catalog, text_path)
     return catalog
+
+
+def generate_via_ai_horde(prompt: str, api_key: str = "0000000000", timeout_s: int = 90) -> dict[str, Any]:
+    """Free community-powered fallback for image generation (no daily cap)."""
+    req = urllib.request.Request(
+        f"{AI_HORDE_API}/generate/async",
+        data=json.dumps(
+            {
+                "prompt": prompt,
+                "params": {"width": 1024, "height": 1024, "steps": 25},
+            }
+        ).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "apikey": api_key,
+            "Client-Agent": "hf-free-spaces-api:1.0:github",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        job_id = json.loads(resp.read().decode("utf-8"))["id"]
+
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        with urllib.request.urlopen(f"{AI_HORDE_API}/generate/check/{job_id}", timeout=15) as resp:
+            status = json.loads(resp.read().decode("utf-8"))
+        if status.get("done"):
+            break
+        time.sleep(3)
+
+    with urllib.request.urlopen(f"{AI_HORDE_API}/generate/status/{job_id}", timeout=20) as resp:
+        result = json.loads(resp.read().decode("utf-8"))
+    generations = result.get("generations") or []
+    if not generations:
+        raise RuntimeError("AI Horde returned no generations before timeout")
+    img_url_or_b64 = generations[0]["img"]
+    return {
+        "provider": "ai_horde",
+        "space_id": "aihorde.net",
+        "category": "image",
+        "output": img_url_or_b64 if img_url_or_b64.startswith("http") else base64.b64encode(base64.b64decode(img_url_or_b64)).decode("ascii"),
+    }
 
 
 class AutoSwitchRunner:
@@ -223,9 +288,6 @@ class AutoSwitchRunner:
         from gradio_client import Client
 
         candidates = self._ordered_candidates(category)
-        if not candidates:
-            raise RuntimeError(f"No running ZeroGPU Spaces found for '{category}'")
-
         last_err: Exception | None = None
         for entry in candidates:
             space_id = entry["id"]
@@ -233,12 +295,17 @@ class AutoSwitchRunner:
                 print(f"[try] {space_id} (likes={entry['likes']}, hw={entry['hardware']})")
                 client = Client(space_id, hf_token=hf_token)
                 output = self._smart_predict(client, prompt)
-                return {"space_id": space_id, "category": category, "output": output}
+                return {"provider": "huggingface", "space_id": space_id, "category": category, "output": output}
             except Exception as exc:
                 print(f"[switch] {space_id} failed ({exc}); cooling down {self.cooldown_seconds}s")
                 self._cooldown_until[space_id] = time.time() + self.cooldown_seconds
                 last_err = exc
-        raise RuntimeError(f"All Spaces failed for '{category}': {last_err}")
+
+        if category == "image":
+            print("[fallback] Trying AI Horde...")
+            return generate_via_ai_horde(prompt)
+
+        raise RuntimeError(f"All providers failed for '{category}': {last_err}")
 
 
 def run_with_fallback(
@@ -250,12 +317,33 @@ def run_with_fallback(
     return AutoSwitchRunner(catalog).generate(category, prompt, hf_token=hf_token)
 
 
-def serve_api(out_file: Path, host: str = "127.0.0.1", port: int = 8080) -> None:
-    catalog = build_daily_catalog(out_file)
+def serve_api(
+    out_file: Path,
+    text_file: Path,
+    host: str = "127.0.0.1",
+    port: int = 8080,
+    watch_seconds: int = 0,
+) -> None:
+    catalog = build_daily_catalog(out_file, text_file)
     state: dict[str, Any] = {
         "catalog": catalog,
         "runner": AutoSwitchRunner(catalog),
     }
+
+    if watch_seconds > 0:
+        def _watch_loop() -> None:
+            while True:
+                time.sleep(watch_seconds)
+                try:
+                    new_catalog = build_daily_catalog(out_file, text_file)
+                    state["catalog"] = new_catalog
+                    state["runner"].catalog = new_catalog
+                    print(f"[watch] Refreshed catalog at {new_catalog['updated_at_utc']}")
+                except Exception as exc:
+                    print(f"[watch] Refresh failed: {exc}")
+
+        threading.Thread(target=_watch_loop, daemon=True).start()
+        print(f"[watch] Background scanner active every {watch_seconds}s")
 
     class Handler(BaseHTTPRequestHandler):
         def _send_json(self, code: int, payload: Any) -> None:
@@ -270,9 +358,9 @@ def serve_api(out_file: Path, host: str = "127.0.0.1", port: int = 8080) -> None
             parsed = urllib.parse.urlparse(self.path)
             qs = urllib.parse.parse_qs(parsed.query)
             if parsed.path == "/refresh":
-                new_catalog = build_daily_catalog(out_file)
+                new_catalog = build_daily_catalog(out_file, text_file)
                 state["catalog"] = new_catalog
-                state["runner"] = AutoSwitchRunner(new_catalog)
+                state["runner"].catalog = new_catalog
                 self._send_json(200, new_catalog)
                 return
             if parsed.path == "/best":
@@ -357,12 +445,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="HF Free ZeroGPU Space Finder (No AI)")
     parser.add_argument("--serve", action="store_true", help="Start local REST API on port 8080")
     parser.add_argument("--port", type=int, default=8080, help="Port for --serve")
+    parser.add_argument("--watch", type=int, default=0, help="Auto-refresh interval in seconds (with --serve)")
     args = parser.parse_args()
 
     out_file = Path(__file__).with_name("discovered_spaces.json")
+    text_file = Path(__file__).with_name("SPACES.txt")
     if args.serve:
-        serve_api(out_file, port=args.port)
+        serve_api(out_file, text_file, port=args.port, watch_seconds=args.watch)
     else:
-        data = build_daily_catalog(out_file)
+        data = build_daily_catalog(out_file, text_file)
         print_summary(data)
-        print(f"\nSaved catalog to: {out_file}")
+        print(f"\nSaved catalog to: {out_file} and {text_file}")

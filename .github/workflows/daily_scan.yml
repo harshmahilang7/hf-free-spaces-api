@@ -1,9 +1,9 @@
-name: Daily HF ZeroGPU Spaces Scan
+name: HF ZeroGPU Spaces Auto-Scan
 
 on:
   schedule:
-    - cron: "0 0 * * *" # Runs daily at 00:00 UTC
-  workflow_dispatch:     # Allow manual trigger from GitHub Actions tab
+    - cron: "0 * * * *" # Runs every hour to keep best models updated
+  workflow_dispatch:    # Allow manual trigger from GitHub Actions tab
 
 permissions:
   contents: write
@@ -23,14 +23,14 @@ jobs:
       - name: Run HF Free Spaces scanner (Zero AI)
         run: python hf_space_finder.py
 
-      - name: Commit updated discovered_spaces.json
+      - name: Commit updated catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add discovered_spaces.json
+          git add discovered_spaces.json SPACES.txt
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: daily update of discovered_spaces.json"
+            git commit -m "chore: update discovered_spaces.json and SPACES.txt"
             git push
           fi
