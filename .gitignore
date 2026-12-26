@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.venv/
+discovered_spaces.json
