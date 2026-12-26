@@ -4,14 +4,17 @@ HF Free ZeroGPU Space Finder & Multi-Provider Auto-Switching API (Zero AI)
 Pure-Python scanner (uses no AI) that scans Hugging Face's public
 /api/spaces endpoint across trending, most-liked, and category feeds
 to find currently RUNNING public ZeroGPU Gradio Spaces for Image,
-Video, Audio, and Text generation, ranks the best models at the top,
-exports both discovered_spaces.json and SPACES.txt, supports continuous
+Video, Audio, and Text generation, ranks the highest-detail models at
+the top, exports discovered_spaces.json + SPACES.txt, supports continuous
 background scanning (--watch), and provides a local REST API with
-automatic fallback to AI Horde (for images) when ZeroGPU hits limits.
+automatic watermark-free fallback across:
+  1. Cloudflare Workers AI (optional CF_ACCOUNT_ID + CF_API_TOKEN env vars)
+  2. Hugging Face ZeroGPU Spaces (top-ranked, with cooldown rotation)
+  3. AI Horde (high-detail SDXL/Flux models, watermark-free, no daily cap)
 
 Usage:
-    python hf_space_finder.py                  # Scan once & save JSON + SPACES.txt
-    python hf_space_finder.py --serve          # Scan & start local API on :8080
+    python hf_space_finder.py                     # Scan once & save JSON + SPACES.txt
+    python hf_space_finder.py --serve             # Scan & start local API on :8080
     python hf_space_finder.py --serve --watch 60  # Re-scan every 60s in background
 """
 
@@ -20,6 +23,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import threading
 import time
 import urllib.parse
@@ -48,6 +52,11 @@ TOP_MODEL_KEYWORDS: dict[str, tuple[str, ...]] = {
 }
 
 GLOBAL_SORTS: tuple[str, ...] = ("trendingScore", "likes")
+
+NEGATIVE_QUALITY_PROMPT = (
+    "blurry, out of focus, low quality, lowres, watermark, text, logo, signature, "
+    "distorted face, bad eyes, extra fingers, deformed"
+)
 
 
 @dataclass
@@ -208,14 +217,73 @@ def build_daily_catalog(
     return catalog
 
 
-def generate_via_ai_horde(prompt: str, api_key: str = "0000000000", timeout_s: int = 90) -> dict[str, Any]:
-    """Free community-powered fallback for image generation (no daily cap)."""
+def generate_via_cloudflare(
+    prompt: str,
+    account_id: str | None = None,
+    api_token: str | None = None,
+    model: str = "@cf/black-forest-labs/flux-1-schnell",
+) -> dict[str, Any]:
+    """Watermark-free, sharp 1024px FLUX image via Cloudflare Workers AI (10k free Neurons/day)."""
+    cf_account = account_id or os.environ.get("CF_ACCOUNT_ID", "")
+    cf_token = api_token or os.environ.get("CF_API_TOKEN", "")
+    if not cf_account or not cf_token:
+        raise RuntimeError("CF_ACCOUNT_ID and CF_API_TOKEN not configured")
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{cf_account}/ai/run/{model}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps({"prompt": prompt, "steps": 6}).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {cf_token}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        raw = resp.read()
+        content_type = resp.headers.get("Content-Type", "")
+
+    if "application/json" in content_type:
+        data = json.loads(raw.decode("utf-8"))
+        img_b64 = data["result"]["image"]
+    else:
+        img_b64 = base64.b64encode(raw).decode("ascii")
+
+    return {
+        "provider": "cloudflare_workers_ai",
+        "space_id": model,
+        "category": "image",
+        "watermark_free": True,
+        "output_base64": img_b64,
+    }
+
+
+def generate_via_ai_horde(
+    prompt: str,
+    api_key: str = "0000000000",
+    timeout_s: int = 120,
+) -> dict[str, Any]:
+    """Watermark-free, sharp high-detail SDXL/Flux fallback via AI Horde (no daily cap)."""
+    full_prompt = f"{prompt}, ultra detailed, sharp focus, 8k ### {NEGATIVE_QUALITY_PROMPT}"
     req = urllib.request.Request(
         f"{AI_HORDE_API}/generate/async",
         data=json.dumps(
             {
-                "prompt": prompt,
-                "params": {"width": 1024, "height": 1024, "steps": 25},
+                "prompt": full_prompt,
+                "models": [
+                    "AlbedoBase XL (SDXL)",
+                    "Juggernaut XL",
+                    "ICBINP XL",
+                    "Flux.1-Schnell fp8 (Compact)",
+                ],
+                "params": {
+                    "width": 1024,
+                    "height": 1024,
+                    "steps": 30,
+                    "cfg_scale": 7.0,
+                    "sampler_name": "k_dpmpp_2m",
+                    "karras": True,
+                },
             }
         ).encode("utf-8"),
         headers={
@@ -244,14 +312,15 @@ def generate_via_ai_horde(prompt: str, api_key: str = "0000000000", timeout_s: i
     img_url_or_b64 = generations[0]["img"]
     return {
         "provider": "ai_horde",
-        "space_id": "aihorde.net",
+        "space_id": generations[0].get("model", "aihorde.net"),
         "category": "image",
+        "watermark_free": True,
         "output": img_url_or_b64 if img_url_or_b64.startswith("http") else base64.b64encode(base64.b64decode(img_url_or_b64)).decode("ascii"),
     }
 
 
 class AutoSwitchRunner:
-    """Calls top-ranked Spaces and switches automatically on rate-limit/errors."""
+    """Calls watermark-free providers & top-ranked Spaces with cooldown switching."""
 
     def __init__(self, catalog: dict[str, Any], cooldown_seconds: int = 90) -> None:
         self.catalog = catalog
@@ -290,25 +359,49 @@ class AutoSwitchRunner:
         category: str,
         prompt: str,
         hf_token: str | None = None,
+        cf_account_id: str | None = None,
+        cf_api_token: str | None = None,
     ) -> dict[str, Any]:
-        from gradio_client import Client
-
-        candidates = self._ordered_candidates(category)
         last_err: Exception | None = None
-        for entry in candidates:
-            space_id = entry["id"]
+
+        # 1. Cloudflare Workers AI first for images if credentials are configured (sharp, watermark-free)
+        if category == "image" and (
+            (cf_account_id and cf_api_token)
+            or (os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN"))
+        ):
             try:
-                print(f"[try] {space_id} (likes={entry['likes']}, hw={entry['hardware']})")
-                client = Client(space_id, hf_token=hf_token)
-                output = self._smart_predict(client, prompt)
-                return {"provider": "huggingface", "space_id": space_id, "category": category, "output": output}
+                return generate_via_cloudflare(prompt, cf_account_id, cf_api_token)
             except Exception as exc:
-                print(f"[switch] {space_id} failed ({exc}); cooling down {self.cooldown_seconds}s")
-                self._cooldown_until[space_id] = time.time() + self.cooldown_seconds
+                print(f"[switch] Cloudflare Workers AI failed ({exc})")
                 last_err = exc
 
+        # 2. Hugging Face ZeroGPU Spaces (top-ranked, watermark-free)
+        try:
+            from gradio_client import Client
+
+            for entry in self._ordered_candidates(category):
+                space_id = entry["id"]
+                try:
+                    print(f"[try] {space_id} (likes={entry['likes']}, hw={entry['hardware']})")
+                    client = Client(space_id, hf_token=hf_token)
+                    output = self._smart_predict(client, prompt)
+                    return {
+                        "provider": "huggingface",
+                        "space_id": space_id,
+                        "category": category,
+                        "watermark_free": True,
+                        "output": output,
+                    }
+                except Exception as exc:
+                    print(f"[switch] {space_id} failed ({exc}); cooling down {self.cooldown_seconds}s")
+                    self._cooldown_until[space_id] = time.time() + self.cooldown_seconds
+                    last_err = exc
+        except ImportError as exc:
+            last_err = exc
+
+        # 3. AI Horde high-detail SDXL/Flux fallback for images (watermark-free, no daily cap)
         if category == "image":
-            print("[fallback] Trying AI Horde...")
+            print("[fallback] Trying AI Horde (high-detail SDXL/Flux)...")
             return generate_via_ai_horde(prompt)
 
         raise RuntimeError(f"All providers failed for '{category}': {last_err}")
@@ -429,8 +522,13 @@ def serve_api(
                 body = json.loads(raw.decode("utf-8"))
                 category = body.get("category", "image")
                 prompt = body["prompt"]
-                hf_token = body.get("hf_token")
-                result = state["runner"].generate(category, prompt, hf_token=hf_token)
+                result = state["runner"].generate(
+                    category,
+                    prompt,
+                    hf_token=body.get("hf_token"),
+                    cf_account_id=body.get("cf_account_id"),
+                    cf_api_token=body.get("cf_api_token"),
+                )
                 self._send_json(200, result)
             except Exception as exc:
                 self._send_json(500, {"error": str(exc)})
