@@ -41,10 +41,10 @@ CATEGORY_QUERIES: dict[str, list[str]] = {
 }
 
 TOP_MODEL_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "image": ("flux.2", "flux.1-dev", "flux.1-schnell", "sdxl-lightning", "flux", "sdxl"),
-    "video": ("wan2.2", "wan2.1", "ltx-video", "hunyuan", "cogvideo", "video"),
-    "audio": ("stable-audio", "musicgen", "kokoro", "audioldm", "audio"),
-    "text": ("deepseek", "qwen", "llama", "gemma", "mistral", "chat"),
+    "image": ("flux.2", "flux.1-dev", "flux-dev", "sd3.5", "flux.1-schnell", "sdxl-lightning", "flux", "sdxl"),
+    "video": ("wan2.2-14b", "wan2.2", "wan2.1", "hunyuan", "ltx-video", "cogvideo", "video"),
+    "audio": ("stable-audio-open", "stable-audio", "musicgen-large", "musicgen", "kokoro", "audioldm", "audio"),
+    "text": ("deepseek-r1", "deepseek", "qwen2.5-72b", "qwen", "llama-3.3", "llama", "gemma", "mistral", "chat"),
 }
 
 GLOBAL_SORTS: tuple[str, ...] = ("trendingScore", "likes")
@@ -170,7 +170,7 @@ def write_text_catalog(catalog: dict[str, Any], text_path: Path) -> None:
 def build_daily_catalog(
     output_path: Path | None = None,
     text_path: Path | None = None,
-    top_n: int = 25,
+    top_n: int | None = None,
 ) -> dict[str, Any]:
     buckets: dict[str, dict[str, SpaceInfo]] = {cat: {} for cat in CATEGORY_QUERIES}
 
@@ -192,7 +192,9 @@ def build_daily_catalog(
         "categories": {},
     }
     for category, bucket in buckets.items():
-        ranked = sorted(bucket.values(), key=lambda s: s.rank_score, reverse=True)[:top_n]
+        ranked = sorted(bucket.values(), key=lambda s: s.rank_score, reverse=True)
+        if top_n is not None:
+            ranked = ranked[:top_n]
         catalog["categories"][category] = [asdict(s) for s in ranked]
 
     if output_path is not None:
