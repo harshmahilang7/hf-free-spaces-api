@@ -1,19 +1,19 @@
-HF Free ZeroGPU Spaces Catalog (Updated: 2026-12-29T03:28:59.490164+00:00)
+HF Free ZeroGPU Spaces Catalog (Updated: 2026-12-29T11:59:33.281647+00:00)
 ========================================================================
 
 [IMAGE] (38 running)
-  1. https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev | id=black-forest-labs/FLUX.1-dev | likes=9605 | hw=zero-a10g [DEFAULT #1]
-  2. https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell | id=black-forest-labs/FLUX.1-schnell | likes=5191 | hw=zero-a10g
-  3. https://huggingface.co/spaces/jasperai/Flux.1-dev-Controlnet-Upscaler | id=jasperai/Flux.1-dev-Controlnet-Upscaler | likes=1729 | hw=zero-a10g
-  4. https://huggingface.co/spaces/black-forest-labs/FLUX.2-dev | id=black-forest-labs/FLUX.2-dev | likes=1222 | hw=zero-a10g
+  1. https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev | id=black-forest-labs/FLUX.1-dev | likes=9614 | hw=zero-a10g [DEFAULT #1]
+  2. https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell | id=black-forest-labs/FLUX.1-schnell | likes=5201 | hw=zero-a10g
+  3. https://huggingface.co/spaces/jasperai/Flux.1-dev-Controlnet-Upscaler | id=jasperai/Flux.1-dev-Controlnet-Upscaler | likes=1734 | hw=zero-a10g
+  4. https://huggingface.co/spaces/black-forest-labs/FLUX.2-dev | id=black-forest-labs/FLUX.2-dev | likes=1232 | hw=zero-a10g
   5. https://huggingface.co/spaces/black-forest-labs/FLUX.2-klein-9B | id=black-forest-labs/FLUX.2-klein-9B | likes=953 | hw=zero-a10g
-  6. https://huggingface.co/spaces/yanze/PuLID-FLUX | id=yanze/PuLID-FLUX | likes=2131 | hw=zero-a10g
-  7. https://huggingface.co/spaces/black-forest-labs/FLUX.1-Kontext-Dev | id=black-forest-labs/FLUX.1-Kontext-Dev | likes=1703 | hw=zero-a10g
-  8. https://huggingface.co/spaces/multimodalart/flux-lora-the-explorer | id=multimodalart/flux-lora-the-explorer | likes=1581 | hw=zero-a10g
-  9. https://huggingface.co/spaces/mediasynthesismuseum/stable-video-diffusion | id=mediasynthesismuseum/stable-video-diffusion | likes=2057 | hw=zero-a10g
-  10. https://huggingface.co/spaces/gokaygokay/FLUX-Prompt-Generator | id=gokaygokay/FLUX-Prompt-Generator | likes=1414 | hw=zero-a10g
-  11. https://huggingface.co/spaces/DamarJati/FLUX.1-RealismLora | id=DamarJati/FLUX.1-RealismLora | likes=1343 | hw=zero-a10g
-  12. https://huggingface.co/spaces/prithivMLmods/FLUX-LoRA-DLC | id=prithivMLmods/FLUX-LoRA-DLC | likes=1282 | hw=zero-a10g
+  6. https://huggingface.co/spaces/yanze/PuLID-FLUX | id=yanze/PuLID-FLUX | likes=2144 | hw=zero-a10g
+  7. https://huggingface.co/spaces/black-forest-labs/FLUX.1-Kontext-Dev | id=black-forest-labs/FLUX.1-Kontext-Dev | likes=1716 | hw=zero-a10g
+  8. https://huggingface.co/spaces/multimodalart/flux-lora-the-explorer | id=multimodalart/flux-lora-the-explorer | likes=1586 | hw=zero-a10g
+  9. https://huggingface.co/spaces/mediasynthesismuseum/stable-video-diffusion | id=mediasynthesismuseum/stable-video-diffusion | likes=2063 | hw=zero-a10g
+  10. https://huggingface.co/spaces/gokaygokay/FLUX-Prompt-Generator | id=gokaygokay/FLUX-Prompt-Generator | likes=1421 | hw=zero-a10g
+  11. https://huggingface.co/spaces/DamarJati/FLUX.1-RealismLora | id=DamarJati/FLUX.1-RealismLora | likes=1348 | hw=zero-a10g
+  12. https://huggingface.co/spaces/prithivMLmods/FLUX-LoRA-DLC | id=prithivMLmods/FLUX-LoRA-DLC | likes=1291 | hw=zero-a10g
   13. https://huggingface.co/spaces/multimodalart/flux-style-shaping | id=multimodalart/flux-style-shaping | likes=901 | hw=zero-a10g
   14. https://huggingface.co/spaces/radames/Real-Time-Text-to-Image-SDXL-Lightning | id=radames/Real-Time-Text-to-Image-SDXL-Lightning | likes=623 | hw=zero-a10g
   15. https://huggingface.co/spaces/multimodalart/flux-fill-outpaint | id=multimodalart/flux-fill-outpaint | likes=798 | hw=zero-a10g
@@ -25,7 +25,7 @@ HF Free ZeroGPU Spaces Catalog (Updated: 2026-12-29T03:28:59.490164+00:00)
   21. https://huggingface.co/spaces/prithivMLmods/FLUX-LoRA-DLC2 | id=prithivMLmods/FLUX-LoRA-DLC2 | likes=588 | hw=zero-a10g
   22. https://huggingface.co/spaces/ByteDance/SDXL-Lightning | id=ByteDance/SDXL-Lightning | likes=312 | hw=zero-a10g
   23. https://huggingface.co/spaces/multimodalart/FLUX.1-merged | id=multimodalart/FLUX.1-merged | likes=542 | hw=zero-a10g
-  24. https://huggingface.co/spaces/multimodalart/flux-lora-lab | id=multimodalart/flux-lora-lab | likes=524 | hw=zero-a10g
+  24. https://huggingface.co/spaces/multimodalart/flux-lora-lab | id=multimodalart/flux-lora-lab | likes=525 | hw=zero-a10g
   25. https://huggingface.co/spaces/black-forest-labs/flux-3-image-klein | id=black-forest-labs/flux-3-image-klein | likes=336 | hw=zero-a10g
   26. https://huggingface.co/spaces/black-forest-labs/FLUX.1-Krea-dev | id=black-forest-labs/FLUX.1-Krea-dev | likes=382 | hw=zero-a10g
   27. https://huggingface.co/spaces/diffusers/unofficial-SDXL-Turbo-i2i-t2i | id=diffusers/unofficial-SDXL-Turbo-i2i-t2i | likes=611 | hw=zero-a10g
@@ -33,7 +33,7 @@ HF Free ZeroGPU Spaces Catalog (Updated: 2026-12-29T03:28:59.490164+00:00)
   29. https://huggingface.co/spaces/radames/Enhance-This-HiDiffusion-SDXL | id=radames/Enhance-This-HiDiffusion-SDXL | likes=412 | hw=zero-a10g
   30. https://huggingface.co/spaces/hysts/SDXL | id=hysts/SDXL | likes=391 | hw=zero-a10g
   31. https://huggingface.co/spaces/KingNish/SDXL-Flash | id=KingNish/SDXL-Flash | likes=322 | hw=zero-a10g
-  32. https://huggingface.co/spaces/IbarakiDouji/WAI-NSFW-illustrious-SDXL | id=IbarakiDouji/WAI-NSFW-illustrious-SDXL | likes=302 | hw=zero-a10g
+  32. https://huggingface.co/spaces/IbarakiDouji/WAI-NSFW-illustrious-SDXL | id=IbarakiDouji/WAI-NSFW-illustrious-SDXL | likes=303 | hw=zero-a10g
   33. https://huggingface.co/spaces/diffusers/stable-diffusion-xl-inpainting | id=diffusers/stable-diffusion-xl-inpainting | likes=511 | hw=zero-a10g
   34. https://huggingface.co/spaces/VAST-AI/MV-Adapter-I2MV-SDXL | id=VAST-AI/MV-Adapter-I2MV-SDXL | likes=233 | hw=zero-a10g
   35. https://huggingface.co/spaces/ByteDance/Hyper-SDXL-1Step-T2I | id=ByteDance/Hyper-SDXL-1Step-T2I | likes=244 | hw=zero-a10g
@@ -41,49 +41,50 @@ HF Free ZeroGPU Spaces Catalog (Updated: 2026-12-29T03:28:59.490164+00:00)
   37. https://huggingface.co/spaces/huggingface-projects/stable-diffusion-latent-upscaler | id=huggingface-projects/stable-diffusion-latent-upscaler | likes=187 | hw=zero-a10g
   38. https://huggingface.co/spaces/DDCM/DDCM-Compressed-Image-Generation | id=DDCM/DDCM-Compressed-Image-Generation | likes=16 | hw=zero-a10g
 
-[VIDEO] (36 running)
-  1. https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster | id=zerogpu-aoti/wan2-2-fp8da-aoti-faster | likes=4101 | hw=zero-a10g [DEFAULT #1]
-  2. https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview | id=r3gm/wan2-2-fp8da-aoti-preview | likes=3385 | hw=zero-a10g
-  3. https://huggingface.co/spaces/Lightricks/ltx-video-distilled | id=Lightricks/ltx-video-distilled | likes=1662 | hw=zero-a10g
-  4. https://huggingface.co/spaces/mediasynthesismuseum/stable-video-diffusion | id=mediasynthesismuseum/stable-video-diffusion | likes=2057 | hw=zero-a10g
-  5. https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory | id=FrameAI4687/Omni-Video-Factory | likes=1803 | hw=zero-a10g
-  6. https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview2 | id=r3gm/wan2-2-fp8da-aoti-preview2 | likes=2121 | hw=zero-a10g
-  7. https://huggingface.co/spaces/Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom | id=Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom | likes=464 | hw=zero-a10g
-  8. https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU | id=alexnasa/Wan2.2-Animate-ZEROGPU | likes=412 | hw=zero-a10g
-  9. https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora | id=Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora | likes=356 | hw=zero-a10g
-  10. https://huggingface.co/spaces/multimodalart/wan2-1-fast | id=multimodalart/wan2-1-fast | likes=1643 | hw=zero-a10g
-  11. https://huggingface.co/spaces/tencent/HunyuanVideo-Foley | id=tencent/HunyuanVideo-Foley | likes=176 | hw=zero-a10g
-  12. https://huggingface.co/spaces/facebook/ActionMeshV2 | id=facebook/ActionMeshV2 | likes=148 | hw=zero-a10g
-  13. https://huggingface.co/spaces/DeepRat/LTX-Video-ZeroGPU-Optimized | id=DeepRat/LTX-Video-ZeroGPU-Optimized | likes=12 | hw=zero-a10g
-  14. https://huggingface.co/spaces/Upsampler/ltx-video | id=Upsampler/ltx-video | likes=10 | hw=zero-a10g
-  15. https://huggingface.co/spaces/Sobhanm/ltx-video-extender | id=Sobhanm/ltx-video-extender | likes=2 | hw=zero-a10g
-  16. https://huggingface.co/spaces/multimodalart/wan-2-2-first-last-frame | id=multimodalart/wan-2-2-first-last-frame | likes=664 | hw=zero-a10g
-  17. https://huggingface.co/spaces/Sarvesh213/video-face-swap | id=Sarvesh213/video-face-swap | likes=91 | hw=zero-a10g
-  18. https://huggingface.co/spaces/Tbill7787/wan2-2-i2v-v3jm | id=Tbill7787/wan2-2-i2v-v3jm | likes=68 | hw=zero-a10g
-  19. https://huggingface.co/spaces/Upsampler/wan-2-2-14b-image-to-video | id=Upsampler/wan-2-2-14b-image-to-video | likes=132 | hw=zero-a10g
-  20. https://huggingface.co/spaces/Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3 | id=Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3 | likes=18 | hw=zero-a10g
+[VIDEO] (37 running)
+  1. https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster | id=zerogpu-aoti/wan2-2-fp8da-aoti-faster | likes=4111 | hw=zero-a10g [DEFAULT #1]
+  2. https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview | id=r3gm/wan2-2-fp8da-aoti-preview | likes=3394 | hw=zero-a10g
+  3. https://huggingface.co/spaces/Lightricks/ltx-video-distilled | id=Lightricks/ltx-video-distilled | likes=1668 | hw=zero-a10g
+  4. https://huggingface.co/spaces/mediasynthesismuseum/stable-video-diffusion | id=mediasynthesismuseum/stable-video-diffusion | likes=2063 | hw=zero-a10g
+  5. https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview2 | id=r3gm/wan2-2-fp8da-aoti-preview2 | likes=2130 | hw=zero-a10g
+  6. https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory | id=FrameAI4687/Omni-Video-Factory | likes=1809 | hw=zero-a10g
+  7. https://huggingface.co/spaces/Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom | id=Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom | likes=465 | hw=zero-a10g
+  8. https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU | id=alexnasa/Wan2.2-Animate-ZEROGPU | likes=413 | hw=zero-a10g
+  9. https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora | id=Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora | likes=379 | hw=zero-a10g
+  10. https://huggingface.co/spaces/multimodalart/wan2-1-fast | id=multimodalart/wan2-1-fast | likes=1650 | hw=zero-a10g
+  11. https://huggingface.co/spaces/tencent/HunyuanVideo-Foley | id=tencent/HunyuanVideo-Foley | likes=177 | hw=zero-a10g
+  12. https://huggingface.co/spaces/DeepRat/LTX-Video-ZeroGPU-Optimized | id=DeepRat/LTX-Video-ZeroGPU-Optimized | likes=12 | hw=zero-a10g
+  13. https://huggingface.co/spaces/Upsampler/ltx-video | id=Upsampler/ltx-video | likes=10 | hw=zero-a10g
+  14. https://huggingface.co/spaces/facebook/ActionMeshV2 | id=facebook/ActionMeshV2 | likes=162 | hw=zero-a10g
+  15. https://huggingface.co/spaces/multimodalart/wan-2-2-first-last-frame | id=multimodalart/wan-2-2-first-last-frame | likes=664 | hw=zero-a10g
+  16. https://huggingface.co/spaces/Sarvesh213/video-face-swap | id=Sarvesh213/video-face-swap | likes=98 | hw=zero-a10g
+  17. https://huggingface.co/spaces/Tbill7787/wan2-2-i2v-v3jm | id=Tbill7787/wan2-2-i2v-v3jm | likes=84 | hw=zero-a10g
+  18. https://huggingface.co/spaces/suchyue/AI-Video-Object-Remover | id=suchyue/AI-Video-Object-Remover | likes=27 | hw=zero-a10g
+  19. https://huggingface.co/spaces/Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3 | id=Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3 | likes=28 | hw=zero-a10g
+  20. https://huggingface.co/spaces/Upsampler/wan-2-2-14b-image-to-video | id=Upsampler/wan-2-2-14b-image-to-video | likes=132 | hw=zero-a10g
   21. https://huggingface.co/spaces/multimodalart/Hunyuan-Video-1-5 | id=multimodalart/Hunyuan-Video-1-5 | likes=121 | hw=zero-a10g
   22. https://huggingface.co/spaces/preSalesAIAutomation/imagetovideo | id=preSalesAIAutomation/imagetovideo | likes=74 | hw=zero-a10g
   23. https://huggingface.co/spaces/dream2589632147/Dream-wan2-2-fp8da-aoti-preview-2 | id=dream2589632147/Dream-wan2-2-fp8da-aoti-preview-2 | likes=274 | hw=zero-a10g
-  24. https://huggingface.co/spaces/prashant-AI-ML/Wan-2.2-pro-Superb | id=prashant-AI-ML/Wan-2.2-pro-Superb | likes=194 | hw=zero-a10g
+  24. https://huggingface.co/spaces/prashant-AI-ML/Wan-2.2-pro-Superb | id=prashant-AI-ML/Wan-2.2-pro-Superb | likes=203 | hw=zero-a10g
   25. https://huggingface.co/spaces/naicoi/ltx25-image-audio-to-video | id=naicoi/ltx25-image-audio-to-video | likes=24 | hw=zero-a10g
   26. https://huggingface.co/spaces/mediasynthesismuseum/modelscope-text-to-video | id=mediasynthesismuseum/modelscope-text-to-video | likes=34 | hw=zero-a10g
-  27. https://huggingface.co/spaces/prithivMLmods/NAVA-Text-to-Video | id=prithivMLmods/NAVA-Text-to-Video | likes=11 | hw=zero-a10g
-  28. https://huggingface.co/spaces/prithivMLmods/Image-to-3D-Video-Asset-Generator | id=prithivMLmods/Image-to-3D-Video-Asset-Generator | likes=10 | hw=zero-a10g
-  29. https://huggingface.co/spaces/Upsampler/wan-2-2-14b-text-to-video | id=Upsampler/wan-2-2-14b-text-to-video | likes=10 | hw=zero-a10g
-  30. https://huggingface.co/spaces/Virwirl/ltx-2-5-pixel-video-upscaler | id=Virwirl/ltx-2-5-pixel-video-upscaler | likes=7 | hw=zero-a10g
-  31. https://huggingface.co/spaces/munavirkk/ltx-2-5-video-studio | id=munavirkk/ltx-2-5-video-studio | likes=4 | hw=zero-a10g
-  32. https://huggingface.co/spaces/cbensimon/wan2-2-fp8da-aoti-preview2 | id=cbensimon/wan2-2-fp8da-aoti-preview2 | likes=244 | hw=zero-a10g
-  33. https://huggingface.co/spaces/Zveren001/LTX-2.3-10Eros | id=Zveren001/LTX-2.3-10Eros | likes=31 | hw=zero-a10g
-  34. https://huggingface.co/spaces/obsxrver/wan22-i2v-omni-lora | id=obsxrver/wan22-i2v-omni-lora | likes=225 | hw=zero-a10g
-  35. https://huggingface.co/spaces/linoyts/wan2-2-i2v-rCM | id=linoyts/wan2-2-i2v-rCM | likes=103 | hw=zero-a10g
-  36. https://huggingface.co/spaces/linoyts/wan2-1-VACE-fast | id=linoyts/wan2-1-VACE-fast | likes=99 | hw=zero-a10g
+  27. https://huggingface.co/spaces/Zveren001/LTX-2.3-10Eros | id=Zveren001/LTX-2.3-10Eros | likes=41 | hw=zero-a10g
+  28. https://huggingface.co/spaces/prithivMLmods/NAVA-Text-to-Video | id=prithivMLmods/NAVA-Text-to-Video | likes=11 | hw=zero-a10g
+  29. https://huggingface.co/spaces/prithivMLmods/Image-to-3D-Video-Asset-Generator | id=prithivMLmods/Image-to-3D-Video-Asset-Generator | likes=10 | hw=zero-a10g
+  30. https://huggingface.co/spaces/Upsampler/wan-2-2-14b-text-to-video | id=Upsampler/wan-2-2-14b-text-to-video | likes=10 | hw=zero-a10g
+  31. https://huggingface.co/spaces/Virwirl/ltx-2-5-pixel-video-upscaler | id=Virwirl/ltx-2-5-pixel-video-upscaler | likes=7 | hw=zero-a10g
+  32. https://huggingface.co/spaces/munavirkk/ltx-2-5-video-studio | id=munavirkk/ltx-2-5-video-studio | likes=4 | hw=zero-a10g
+  33. https://huggingface.co/spaces/iis007/ltx-2-5-video-studio | id=iis007/ltx-2-5-video-studio | likes=2 | hw=zero-a10g
+  34. https://huggingface.co/spaces/cbensimon/wan2-2-fp8da-aoti-preview2 | id=cbensimon/wan2-2-fp8da-aoti-preview2 | likes=244 | hw=zero-a10g
+  35. https://huggingface.co/spaces/obsxrver/wan22-i2v-omni-lora | id=obsxrver/wan22-i2v-omni-lora | likes=225 | hw=zero-a10g
+  36. https://huggingface.co/spaces/linoyts/wan2-2-i2v-rCM | id=linoyts/wan2-2-i2v-rCM | likes=103 | hw=zero-a10g
+  37. https://huggingface.co/spaces/linoyts/wan2-1-VACE-fast | id=linoyts/wan2-1-VACE-fast | likes=99 | hw=zero-a10g
 
-[AUDIO] (16 running)
-  1. https://huggingface.co/spaces/facebook/MusicGen | id=facebook/MusicGen | likes=5130 | hw=zero-a10g [DEFAULT #1]
-  2. https://huggingface.co/spaces/hexgrad/Kokoro-TTS | id=hexgrad/Kokoro-TTS | likes=3621 | hw=zero-a10g
-  3. https://huggingface.co/spaces/mrfakename/E2-F5-TTS | id=mrfakename/E2-F5-TTS | likes=2948 | hw=zero-a10g
-  4. https://huggingface.co/spaces/Qwen/Qwen3-TTS | id=Qwen/Qwen3-TTS | likes=2520 | hw=zero-a10g
+[AUDIO] (17 running)
+  1. https://huggingface.co/spaces/facebook/MusicGen | id=facebook/MusicGen | likes=5135 | hw=zero-a10g [DEFAULT #1]
+  2. https://huggingface.co/spaces/hexgrad/Kokoro-TTS | id=hexgrad/Kokoro-TTS | likes=3627 | hw=zero-a10g
+  3. https://huggingface.co/spaces/mrfakename/E2-F5-TTS | id=mrfakename/E2-F5-TTS | likes=2954 | hw=zero-a10g
+  4. https://huggingface.co/spaces/Qwen/Qwen3-TTS | id=Qwen/Qwen3-TTS | likes=2528 | hw=zero-a10g
   5. https://huggingface.co/spaces/artificialguybr/Stable-Audio-Open-Zero | id=artificialguybr/Stable-Audio-Open-Zero | likes=478 | hw=zero-a10g
   6. https://huggingface.co/spaces/innoai/Stable-Audio-Open-Zero | id=innoai/Stable-Audio-Open-Zero | likes=5 | hw=zero-a10g
   7. https://huggingface.co/spaces/manoskary/stable-audio-open-1.0-music | id=manoskary/stable-audio-open-1.0-music | likes=1 | hw=zero-a10g
@@ -95,43 +96,44 @@ HF Free ZeroGPU Spaces Catalog (Updated: 2026-12-29T03:28:59.490164+00:00)
   13. https://huggingface.co/spaces/parler-tts/parler_tts | id=parler-tts/parler_tts | likes=849 | hw=zero-a10g
   14. https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS | id=ResembleAI/Chatterbox-Multilingual-TTS | likes=450 | hw=zero-a10g
   15. https://huggingface.co/spaces/ameerazam08/stableaudio-open-1.0 | id=ameerazam08/stableaudio-open-1.0 | likes=164 | hw=zero-a10g
-  16. https://huggingface.co/spaces/ekwek/Soprano-TTS | id=ekwek/Soprano-TTS | likes=154 | hw=zero-a10g
+  16. https://huggingface.co/spaces/srinivasbilla/llasa-3b-tts | id=srinivasbilla/llasa-3b-tts | likes=313 | hw=zero-a10g
+  17. https://huggingface.co/spaces/ekwek/Soprano-TTS | id=ekwek/Soprano-TTS | likes=154 | hw=zero-a10g
 
 [TEXT] (37 running)
-  1. https://huggingface.co/spaces/Qwen/Qwen3-TTS | id=Qwen/Qwen3-TTS | likes=2520 | hw=zero-a10g [DEFAULT #1]
-  2. https://huggingface.co/spaces/deepseek-ai/Janus-Pro-7B | id=deepseek-ai/Janus-Pro-7B | likes=2042 | hw=zero-a10g
-  3. https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast | id=prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast | likes=2742 | hw=zero-a10g
-  4. https://huggingface.co/spaces/multimodalart/qwen-image-multiple-angles-3d-camera | id=multimodalart/qwen-image-multiple-angles-3d-camera | likes=2709 | hw=zero-a10g
+  1. https://huggingface.co/spaces/Qwen/Qwen3-TTS | id=Qwen/Qwen3-TTS | likes=2528 | hw=zero-a10g [DEFAULT #1]
+  2. https://huggingface.co/spaces/deepseek-ai/Janus-Pro-7B | id=deepseek-ai/Janus-Pro-7B | likes=2050 | hw=zero-a10g
+  3. https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast | id=prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast | likes=2750 | hw=zero-a10g
+  4. https://huggingface.co/spaces/multimodalart/qwen-image-multiple-angles-3d-camera | id=multimodalart/qwen-image-multiple-angles-3d-camera | likes=2717 | hw=zero-a10g
   5. https://huggingface.co/spaces/deepseek-ai/deepseek-vl2-small | id=deepseek-ai/deepseek-vl2-small | likes=613 | hw=zero-a10g
   6. https://huggingface.co/spaces/merterbak/DeepSeek-OCR-Demo | id=merterbak/DeepSeek-OCR-Demo | likes=517 | hw=zero-a10g
   7. https://huggingface.co/spaces/khang119966/DeepSeek-OCR-DEMO | id=khang119966/DeepSeek-OCR-DEMO | likes=456 | hw=zero-a10g
-  8. https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-Angles | id=linoyts/Qwen-Image-Edit-Angles | likes=2271 | hw=zero-a10g
+  8. https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-Angles | id=linoyts/Qwen-Image-Edit-Angles | likes=2277 | hw=zero-a10g
   9. https://huggingface.co/spaces/chheplo/DeepSeek-R1-Distill-Llama-8B | id=chheplo/DeepSeek-R1-Distill-Llama-8B | likes=24 | hw=zero-a10g
   10. https://huggingface.co/spaces/deepseek-ai/JanusFlow-1.3B | id=deepseek-ai/JanusFlow-1.3B | likes=221 | hw=zero-a10g
   11. https://huggingface.co/spaces/deepseek-ai/Janus-1.3B | id=deepseek-ai/Janus-1.3B | likes=163 | hw=zero-a10g
-  12. https://huggingface.co/spaces/ResembleAI/Chatterbox | id=ResembleAI/Chatterbox | likes=1782 | hw=zero-a10g
+  12. https://huggingface.co/spaces/ResembleAI/Chatterbox | id=ResembleAI/Chatterbox | likes=1792 | hw=zero-a10g
   13. https://huggingface.co/spaces/prithivMLmods/DeepSeek-OCR-2-Unlimited-OCR | id=prithivMLmods/DeepSeek-OCR-2-Unlimited-OCR | likes=26 | hw=zero-a10g
-  14. https://huggingface.co/spaces/huggingface-projects/llama-2-13b-chat | id=huggingface-projects/llama-2-13b-chat | likes=493 | hw=zero-a10g
-  15. https://huggingface.co/spaces/merve/ChatGPT-prompt-generator | id=merve/ChatGPT-prompt-generator | likes=1242 | hw=zero-a10g
+  14. https://huggingface.co/spaces/merve/ChatGPT-prompt-generator | id=merve/ChatGPT-prompt-generator | likes=1253 | hw=zero-a10g
+  15. https://huggingface.co/spaces/huggingface-projects/llama-2-13b-chat | id=huggingface-projects/llama-2-13b-chat | likes=493 | hw=zero-a10g
   16. https://huggingface.co/spaces/huggingface-projects/llama-2-7b-chat | id=huggingface-projects/llama-2-7b-chat | likes=483 | hw=zero-a10g
   17. https://huggingface.co/spaces/ysharma/Chat_with_Meta_llama3_8b | id=ysharma/Chat_with_Meta_llama3_8b | likes=399 | hw=zero-a10g
-  18. https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast | id=prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast | likes=991 | hw=zero-a10g
+  18. https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast | id=prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast | likes=1004 | hw=zero-a10g
   19. https://huggingface.co/spaces/gokaygokay/Gemma-2-llamacpp | id=gokaygokay/Gemma-2-llamacpp | likes=142 | hw=zero-a10g
   20. https://huggingface.co/spaces/huggingface-projects/llama-3.2-3B-Instruct | id=huggingface-projects/llama-3.2-3B-Instruct | likes=129 | hw=zero-a10g
   21. https://huggingface.co/spaces/jan-hq/Llama3.1-s-v0.2 | id=jan-hq/Llama3.1-s-v0.2 | likes=115 | hw=zero-a10g
   22. https://huggingface.co/spaces/MaziyarPanahi/llava-llama-3-8b | id=MaziyarPanahi/llava-llama-3-8b | likes=89 | hw=zero-a10g
   23. https://huggingface.co/spaces/Qwen/Qwen-Image | id=Qwen/Qwen-Image | likes=933 | hw=zero-a10g
-  24. https://huggingface.co/spaces/Qwen/Qwen-Image-Edit | id=Qwen/Qwen-Image-Edit | likes=877 | hw=zero-a10g
-  25. https://huggingface.co/spaces/Viggle/Qwen-Image-2.1-viggle-turbo | id=Viggle/Qwen-Image-2.1-viggle-turbo | likes=483 | hw=zero-a10g
-  26. https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras | id=Daankular/qwen-image-2.1-uncensored-aio-loras | likes=510 | hw=zero-a10g
+  24. https://huggingface.co/spaces/Viggle/Qwen-Image-2.1-viggle-turbo | id=Viggle/Qwen-Image-2.1-viggle-turbo | likes=497 | hw=zero-a10g
+  25. https://huggingface.co/spaces/Qwen/Qwen-Image-Edit | id=Qwen/Qwen-Image-Edit | likes=877 | hw=zero-a10g
+  26. https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras | id=Daankular/qwen-image-2.1-uncensored-aio-loras | likes=528 | hw=zero-a10g
   27. https://huggingface.co/spaces/ResembleAI/chatterbox-turbo-demo | id=ResembleAI/chatterbox-turbo-demo | likes=550 | hw=zero-a10g
   28. https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS | id=ResembleAI/Chatterbox-Multilingual-TTS | likes=450 | hw=zero-a10g
-  29. https://huggingface.co/spaces/Qwen/Qwen-Image-2.1 | id=Qwen/Qwen-Image-2.1 | likes=593 | hw=zero-a10g
+  29. https://huggingface.co/spaces/Qwen/Qwen-Image-2.1 | id=Qwen/Qwen-Image-2.1 | likes=603 | hw=zero-a10g
   30. https://huggingface.co/spaces/hysts/mistral-7b | id=hysts/mistral-7b | likes=103 | hw=zero-a10g
-  31. https://huggingface.co/spaces/Qwen/Qwen-Image-Layered | id=Qwen/Qwen-Image-Layered | likes=550 | hw=zero-a10g
+  31. https://huggingface.co/spaces/Qwen/Qwen-Image-Layered | id=Qwen/Qwen-Image-Layered | likes=551 | hw=zero-a10g
   32. https://huggingface.co/spaces/Qwen/Qwen-Image-Edit-2511 | id=Qwen/Qwen-Image-Edit-2511 | likes=519 | hw=zero-a10g
   33. https://huggingface.co/spaces/multimodalart/Qwen-Image-Edit-Fast | id=multimodalart/Qwen-Image-Edit-Fast | likes=493 | hw=zero-a10g
   34. https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-2511-AnyPose | id=linoyts/Qwen-Image-Edit-2511-AnyPose | likes=415 | hw=zero-a10g
   35. https://huggingface.co/spaces/Qwen/Qwen-Image-2512 | id=Qwen/Qwen-Image-2512 | likes=404 | hw=zero-a10g
-  36. https://huggingface.co/spaces/Qwen/Qwen-Image-Edit-2509 | id=Qwen/Qwen-Image-Edit-2509 | likes=347 | hw=zero-a10g
+  36. https://huggingface.co/spaces/Qwen/Qwen-Image-Edit-2509 | id=Qwen/Qwen-Image-Edit-2509 | likes=348 | hw=zero-a10g
   37. https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime | id=linoyts/qwen-image-2-1-realtime | likes=312 | hw=zero-a10g
