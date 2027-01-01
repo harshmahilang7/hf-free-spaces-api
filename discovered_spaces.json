@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2027-01-01T09:18:09.354514+00:00",
+  "updated_at_utc": "2027-01-01T17:56:17.236458+00:00",
   "categories": {
     "image": [
       {
@@ -16,11 +16,11 @@
         "id": "black-forest-labs/FLUX.1-schnell",
         "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell",
         "category": "image",
-        "likes": 5210,
-        "trending_score": 11.0,
+        "likes": 5211,
+        "trending_score": 12.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 6320.0
+        "rank_score": 6331.0
       },
       {
         "id": "jasperai/Flux.1-dev-Controlnet-Upscaler",
@@ -56,21 +56,21 @@
         "id": "yanze/PuLID-FLUX",
         "url": "https://huggingface.co/spaces/yanze/PuLID-FLUX",
         "category": "image",
-        "likes": 2155,
-        "trending_score": 12.0,
+        "likes": 2156,
+        "trending_score": 13.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2775.0
+        "rank_score": 2786.0
       },
       {
         "id": "black-forest-labs/FLUX.1-Kontext-Dev",
         "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-Kontext-Dev",
         "category": "image",
         "likes": 1722,
-        "trending_score": 11.0,
+        "trending_score": 10.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2332.0
+        "rank_score": 2322.0
       },
       {
         "id": "multimodalart/flux-lora-the-explorer",
@@ -97,10 +97,10 @@
         "url": "https://huggingface.co/spaces/gokaygokay/FLUX-Prompt-Generator",
         "category": "image",
         "likes": 1433,
-        "trending_score": 16.0,
+        "trending_score": 15.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2093.0
+        "rank_score": 2083.0
       },
       {
         "id": "DamarJati/FLUX.1-RealismLora",
@@ -243,6 +243,16 @@
         "rank_score": 1035.0
       },
       {
+        "id": "black-forest-labs/flux-3-image-klein",
+        "url": "https://huggingface.co/spaces/black-forest-labs/flux-3-image-klein",
+        "category": "image",
+        "likes": 335,
+        "trending_score": 5.0,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 885.0
+      },
+      {
         "id": "black-forest-labs/FLUX.1-Krea-dev",
         "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-Krea-dev",
         "category": "image",
@@ -251,16 +261,6 @@
         "hardware": "zero-a10g",
         "sdk": "gradio",
         "rank_score": 881.0
-      },
-      {
-        "id": "black-forest-labs/flux-3-image-klein",
-        "url": "https://huggingface.co/spaces/black-forest-labs/flux-3-image-klein",
-        "category": "image",
-        "likes": 334,
-        "trending_score": 4.0,
-        "hardware": "zero-a10g",
-        "sdk": "gradio",
-        "rank_score": 874.0
       },
       {
         "id": "diffusers/unofficial-SDXL-Turbo-i2i-t2i",
@@ -398,11 +398,11 @@
         "id": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
         "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
         "category": "video",
-        "likes": 4130,
-        "trending_score": 42.0,
+        "likes": 4135,
+        "trending_score": 44.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 4550.0
+        "rank_score": 4575.0
       },
       {
         "id": "r3gm/wan2-2-fp8da-aoti-preview",
@@ -418,11 +418,11 @@
         "id": "Lightricks/ltx-video-distilled",
         "url": "https://huggingface.co/spaces/Lightricks/ltx-video-distilled",
         "category": "video",
-        "likes": 1675,
-        "trending_score": 10.0,
+        "likes": 1677,
+        "trending_score": 11.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2525.0
+        "rank_score": 2537.0
       },
       {
         "id": "mediasynthesismuseum/stable-video-diffusion",
@@ -438,51 +438,51 @@
         "id": "FrameAI4687/Omni-Video-Factory",
         "url": "https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory",
         "category": "video",
-        "likes": 1823,
-        "trending_score": 30.0,
+        "likes": 1824,
+        "trending_score": 31.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2373.0
+        "rank_score": 2384.0
       },
       {
         "id": "r3gm/wan2-2-fp8da-aoti-preview2",
         "url": "https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview2",
         "category": "video",
-        "likes": 2139,
-        "trending_score": 18.0,
+        "likes": 2140,
+        "trending_score": 19.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2319.0
+        "rank_score": 2330.0
       },
       {
         "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "category": "video",
-        "likes": 488,
-        "trending_score": 172.0,
+        "likes": 503,
+        "trending_score": 176.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2208.0
+        "rank_score": 2263.0
       },
       {
         "id": "Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
         "url": "https://huggingface.co/spaces/Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
         "category": "video",
         "likes": 469,
-        "trending_score": 10.0,
+        "trending_score": 9.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2069.0
+        "rank_score": 2059.0
       },
       {
         "id": "alexnasa/Wan2.2-Animate-ZEROGPU",
         "url": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU",
         "category": "video",
         "likes": 415,
-        "trending_score": 5.0,
+        "trending_score": 4.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 1965.0
+        "rank_score": 1955.0
       },
       {
         "id": "multimodalart/wan2-1-fast",
@@ -515,6 +515,16 @@
         "rank_score": 1188.0
       },
       {
+        "id": "vamo455/Omni-videos-custom-auto_prompt_high-quality",
+        "url": "https://huggingface.co/spaces/vamo455/Omni-videos-custom-auto_prompt_high-quality",
+        "category": "video",
+        "likes": 439,
+        "trending_score": 17.0,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 859.0
+      },
+      {
         "id": "Upsampler/ltx-video",
         "url": "https://huggingface.co/spaces/Upsampler/ltx-video",
         "category": "video",
@@ -523,6 +533,16 @@
         "hardware": "zero-a10g",
         "sdk": "gradio",
         "rank_score": 771.0
+      },
+      {
+        "id": "Tbill7787/wan2-2-i2v-v3jm",
+        "url": "https://huggingface.co/spaces/Tbill7787/wan2-2-i2v-v3jm",
+        "category": "video",
+        "likes": 122,
+        "trending_score": 64.0,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 762.0
       },
       {
         "id": "DeepRat/LTX-Video-ZeroGPU-Optimized",
@@ -535,34 +555,24 @@
         "rank_score": 762.0
       },
       {
-        "id": "Sobhanm/ltx-video-extender",
-        "url": "https://huggingface.co/spaces/Sobhanm/ltx-video-extender",
-        "category": "video",
-        "likes": 3,
-        "trending_score": 0.0,
-        "hardware": "zero-a10g",
-        "sdk": "gradio",
-        "rank_score": 753.0
-      },
-      {
-        "id": "Tbill7787/wan2-2-i2v-v3jm",
-        "url": "https://huggingface.co/spaces/Tbill7787/wan2-2-i2v-v3jm",
-        "category": "video",
-        "likes": 117,
-        "trending_score": 62.0,
-        "hardware": "zero-a10g",
-        "sdk": "gradio",
-        "rank_score": 737.0
-      },
-      {
         "id": "facebook/ActionMeshV2",
         "url": "https://huggingface.co/spaces/facebook/ActionMeshV2",
         "category": "video",
-        "likes": 187,
+        "likes": 190,
         "trending_score": 53.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 717.0
+        "rank_score": 720.0
+      },
+      {
+        "id": "Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3",
+        "url": "https://huggingface.co/spaces/Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3",
+        "category": "video",
+        "likes": 73,
+        "trending_score": 37.0,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 693.0
       },
       {
         "id": "multimodalart/wan-2-2-first-last-frame",
@@ -575,34 +585,24 @@
         "rank_score": 675.0
       },
       {
-        "id": "Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3",
-        "url": "https://huggingface.co/spaces/Gtaboss22933/MINIMAX_FAST_IMAGE-TO_VIDEO_pi-H3",
-        "category": "video",
-        "likes": 71,
-        "trending_score": 35.0,
-        "hardware": "zero-a10g",
-        "sdk": "gradio",
-        "rank_score": 671.0
-      },
-      {
         "id": "Sarvesh213/video-face-swap",
         "url": "https://huggingface.co/spaces/Sarvesh213/video-face-swap",
         "category": "video",
-        "likes": 113,
-        "trending_score": 26.0,
+        "likes": 115,
+        "trending_score": 25.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 623.0
+        "rank_score": 615.0
       },
       {
         "id": "Upsampler/wan-2-2-14b-image-to-video",
         "url": "https://huggingface.co/spaces/Upsampler/wan-2-2-14b-image-to-video",
         "category": "video",
-        "likes": 138,
-        "trending_score": 6.0,
+        "likes": 139,
+        "trending_score": 7.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 448.0
+        "rank_score": 459.0
       },
       {
         "id": "multimodalart/Hunyuan-Video-1-5",
@@ -618,11 +618,11 @@
         "id": "prashant-AI-ML/Wan-2.2-pro-Superb",
         "url": "https://huggingface.co/spaces/prashant-AI-ML/Wan-2.2-pro-Superb",
         "category": "video",
-        "likes": 208,
+        "likes": 209,
         "trending_score": 13.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 338.0
+        "rank_score": 339.0
       },
       {
         "id": "preSalesAIAutomation/imagetovideo",
@@ -665,6 +665,16 @@
         "rank_score": 275.0
       },
       {
+        "id": "glebmang/wan2-2-fp8da-aoti-preview-2c-finishing",
+        "url": "https://huggingface.co/spaces/glebmang/wan2-2-fp8da-aoti-preview-2c-finishing",
+        "category": "video",
+        "likes": 27,
+        "trending_score": 24.0,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 267.0
+      },
+      {
         "id": "prithivMLmods/NAVA-Text-to-Video",
         "url": "https://huggingface.co/spaces/prithivMLmods/NAVA-Text-to-Video",
         "category": "video",
@@ -703,16 +713,6 @@
         "hardware": "zero-a10g",
         "sdk": "gradio",
         "rank_score": 257.0
-      },
-      {
-        "id": "glebmang/wan2-2-fp8da-aoti-preview-2c-finishing",
-        "url": "https://huggingface.co/spaces/glebmang/wan2-2-fp8da-aoti-preview-2c-finishing",
-        "category": "video",
-        "likes": 25,
-        "trending_score": 23.0,
-        "hardware": "zero-a10g",
-        "sdk": "gradio",
-        "rank_score": 255.0
       },
       {
         "id": "munavirkk/ltx-2-5-video-studio",
@@ -810,11 +810,11 @@
         "id": "Qwen/Qwen3-TTS",
         "url": "https://huggingface.co/spaces/Qwen/Qwen3-TTS",
         "category": "audio",
-        "likes": 2544,
-        "trending_score": 30.0,
+        "likes": 2545,
+        "trending_score": 31.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2844.0
+        "rank_score": 2855.0
       },
       {
         "id": "artificialguybr/Stable-Audio-Open-Zero",
@@ -867,6 +867,16 @@
         "rank_score": 1503.0
       },
       {
+        "id": "manoskary/stable-audio-3-controls",
+        "url": "https://huggingface.co/spaces/manoskary/stable-audio-3-controls",
+        "category": "audio",
+        "likes": 2,
+        "trending_score": 0.0,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 1502.0
+      },
+      {
         "id": "sanchit-gandhi/musicgen-streaming",
         "url": "https://huggingface.co/spaces/sanchit-gandhi/musicgen-streaming",
         "category": "audio",
@@ -910,11 +920,11 @@
         "id": "ameerazam08/stableaudio-open-1.0",
         "url": "https://huggingface.co/spaces/ameerazam08/stableaudio-open-1.0",
         "category": "audio",
-        "likes": 164,
+        "likes": 163,
         "trending_score": 0.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 414.0
+        "rank_score": 413.0
       },
       {
         "id": "srinivasbilla/llasa-3b-tts",
@@ -942,31 +952,31 @@
         "id": "Qwen/Qwen3-TTS",
         "url": "https://huggingface.co/spaces/Qwen/Qwen3-TTS",
         "category": "text",
-        "likes": 2544,
-        "trending_score": 30.0,
+        "likes": 2545,
+        "trending_score": 31.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 4344.0
+        "rank_score": 4355.0
       },
       {
         "id": "deepseek-ai/Janus-Pro-7B",
         "url": "https://huggingface.co/spaces/deepseek-ai/Janus-Pro-7B",
         "category": "text",
-        "likes": 2052,
-        "trending_score": 4.0,
+        "likes": 2054,
+        "trending_score": 6.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 4092.0
+        "rank_score": 4114.0
       },
       {
         "id": "prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast",
         "url": "https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast",
         "category": "text",
-        "likes": 2763,
-        "trending_score": 25.0,
+        "likes": 2765,
+        "trending_score": 27.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 3013.0
+        "rank_score": 3035.0
       },
       {
         "id": "multimodalart/qwen-image-multiple-angles-3d-camera",
@@ -1012,11 +1022,11 @@
         "id": "linoyts/Qwen-Image-Edit-Angles",
         "url": "https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-Angles",
         "category": "text",
-        "likes": 2284,
-        "trending_score": 7.0,
+        "likes": 2285,
+        "trending_score": 8.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 2354.0
+        "rank_score": 2365.0
       },
       {
         "id": "chheplo/DeepSeek-R1-Distill-Llama-8B",
@@ -1082,11 +1092,11 @@
         "id": "JonathanColetti/Qwen3.8-27B-Uncensored-Demo",
         "url": "https://huggingface.co/spaces/JonathanColetti/Qwen3.8-27B-Uncensored-Demo",
         "category": "text",
-        "likes": 295,
+        "likes": 296,
         "trending_score": 5.6,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 1851.0
+        "rank_score": 1852.0
       },
       {
         "id": "merve/ChatGPT-prompt-generator",
@@ -1132,11 +1142,11 @@
         "id": "prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast",
         "url": "https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast",
         "category": "text",
-        "likes": 1017,
-        "trending_score": 30.0,
+        "likes": 1019,
+        "trending_score": 31.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 1317.0
+        "rank_score": 1329.0
       },
       {
         "id": "gokaygokay/Gemma-2-llamacpp",
@@ -1172,11 +1182,21 @@
         "id": "Viggle/Qwen-Image-2.1-viggle-turbo",
         "url": "https://huggingface.co/spaces/Viggle/Qwen-Image-2.1-viggle-turbo",
         "category": "text",
-        "likes": 518,
-        "trending_score": 55.0,
+        "likes": 519,
+        "trending_score": 56.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 1068.0
+        "rank_score": 1079.0
+      },
+      {
+        "id": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+        "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+        "category": "text",
+        "likes": 581,
+        "trending_score": 37.5,
+        "hardware": "zero-a10g",
+        "sdk": "gradio",
+        "rank_score": 956.0
       },
       {
         "id": "Qwen/Qwen-Image",
@@ -1189,24 +1209,14 @@
         "rank_score": 942.0
       },
       {
-        "id": "Daankular/qwen-image-2.1-uncensored-aio-loras",
-        "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
-        "category": "text",
-        "likes": 573,
-        "trending_score": 36.5,
-        "hardware": "zero-a10g",
-        "sdk": "gradio",
-        "rank_score": 938.0
-      },
-      {
         "id": "Qwen/Qwen-Image-2.1",
         "url": "https://huggingface.co/spaces/Qwen/Qwen-Image-2.1",
         "category": "text",
         "likes": 628,
-        "trending_score": 29.0,
+        "trending_score": 30.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 918.0
+        "rank_score": 928.0
       },
       {
         "id": "Qwen/Qwen-Image-Edit",
@@ -1302,11 +1312,11 @@
         "id": "linoyts/qwen-image-2-1-realtime",
         "url": "https://huggingface.co/spaces/linoyts/qwen-image-2-1-realtime",
         "category": "text",
-        "likes": 316,
-        "trending_score": 7.0,
+        "likes": 317,
+        "trending_score": 8.0,
         "hardware": "zero-a10g",
         "sdk": "gradio",
-        "rank_score": 386.0
+        "rank_score": 397.0
       },
       {
         "id": "Qwen/Qwen-Image-Edit-2509",
